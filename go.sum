@@ -54,8 +54,8 @@ github.com/omec-project/ngap/v2 v2.1.11 h1:F07k4UHSNDDLl3p0OjxcKvo+1sPByCpETBwoP
 github.com/omec-project/ngap/v2 v2.1.11/go.mod h1:PKvE3nW/LtqIUtZKVZT1NhUUs7ncQ7sB2BniHKcordA=
 github.com/omec-project/openapi/v2 v2.8.0 h1:01IhNWXibkwsRwI9vvpdjzRr/pooCfHFcQqDx2clRDM=
 github.com/omec-project/openapi/v2 v2.8.0/go.mod h1:rxga/kSw3sIbG+m7jhdYwPJ/Pz00GnxkXBasGuopfLs=
-github.com/omec-project/util v1.10.3 h1:NoxnHgwPiawHk9d+mx9OLUqIiRIySLqdLZTARY1Vkog=
-github.com/omec-project/util v1.10.3/go.mod h1:wzyVrpyMHcUuQpqQ4hTk7t0P/PzXq8vjpS3qWOadWmY=
+github.com/omec-project/util v1.10.4 h1:y1bevm3OlfQD2eLZK0KON0kDza+4ZPF6+HvQkzzEELw=
+github.com/omec-project/util v1.10.4/go.mod h1:wzyVrpyMHcUuQpqQ4hTk7t0P/PzXq8vjpS3qWOadWmY=
 github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
 github.com/pelletier/go-toml/v2 v2.4.3/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
