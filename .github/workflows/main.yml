@@ -19,7 +19,7 @@ jobs:
       security-events: write
       id-token: write
       attestations: write
-    uses: omec-project/.github/.github/workflows/build.yml@b019bc531fb4ba8fae85545301000b5967f2acd5 # v0.1.6
+    uses: omec-project/.github/.github/workflows/build.yml@a238bc652e6e74c3a71da1758e2a46c65cb8a6e6 # v0.1.7
     with:
       branch_name: ${{ github.ref }}
   docker-build:
@@ -28,7 +28,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: omec-project/.github/.github/workflows/docker-build.yml@b019bc531fb4ba8fae85545301000b5967f2acd5 # v0.1.6
+    uses: omec-project/.github/.github/workflows/docker-build.yml@a238bc652e6e74c3a71da1758e2a46c65cb8a6e6 # v0.1.7
     with:
       branch_name: ${{ github.ref }}
   static-analysis:
@@ -38,7 +38,7 @@ jobs:
       actions: read
       id-token: write
       attestations: write
-    uses: omec-project/.github/.github/workflows/static-analysis.yml@b019bc531fb4ba8fae85545301000b5967f2acd5 # v0.1.6
+    uses: omec-project/.github/.github/workflows/static-analysis.yml@a238bc652e6e74c3a71da1758e2a46c65cb8a6e6 # v0.1.7
     with:
       staticcheck_version: 'v0.8.2'
       branch_name: ${{ github.ref }}
@@ -48,7 +48,7 @@ jobs:
       checks: write
       id-token: write
       attestations: write
-    uses: omec-project/.github/.github/workflows/lint.yml@b019bc531fb4ba8fae85545301000b5967f2acd5 # v0.1.6
+    uses: omec-project/.github/.github/workflows/lint.yml@a238bc652e6e74c3a71da1758e2a46c65cb8a6e6 # v0.1.7
     with:
       golangci_lint_version: 'v2.15.0'
       branch_name: ${{ github.ref }}
@@ -58,7 +58,7 @@ jobs:
       security-events: write
       id-token: write
       attestations: write
-    uses: omec-project/.github/.github/workflows/hadolint.yml@b019bc531fb4ba8fae85545301000b5967f2acd5 # v0.1.6
+    uses: omec-project/.github/.github/workflows/hadolint.yml@a238bc652e6e74c3a71da1758e2a46c65cb8a6e6 # v0.1.7
     with:
       branch_name: ${{ github.ref }}
   license-check:
@@ -66,7 +66,7 @@ jobs:
       contents: read
       id-token: write
       attestations: write
-    uses: omec-project/.github/.github/workflows/license-check.yml@b019bc531fb4ba8fae85545301000b5967f2acd5 # v0.1.6
+    uses: omec-project/.github/.github/workflows/license-check.yml@a238bc652e6e74c3a71da1758e2a46c65cb8a6e6 # v0.1.7
     with:
       branch_name: ${{ github.ref }}
   fossa-scan:
@@ -75,7 +75,7 @@ jobs:
       security-events: write
       id-token: write
       attestations: write
-    uses: omec-project/.github/.github/workflows/fossa-scan.yml@b019bc531fb4ba8fae85545301000b5967f2acd5 # v0.1.6
+    uses: omec-project/.github/.github/workflows/fossa-scan.yml@a238bc652e6e74c3a71da1758e2a46c65cb8a6e6 # v0.1.7
     with:
       branch_name: ${{ github.ref }}
   unit-tests:
@@ -84,7 +84,7 @@ jobs:
       checks: write
       id-token: write
       attestations: write
-    uses: omec-project/.github/.github/workflows/unit-test.yml@b019bc531fb4ba8fae85545301000b5967f2acd5 # v0.1.6
+    uses: omec-project/.github/.github/workflows/unit-test.yml@a238bc652e6e74c3a71da1758e2a46c65cb8a6e6 # v0.1.7
     with:
       branch_name: ${{ github.ref }}
   analysis:
@@ -109,7 +109,7 @@ jobs:
       security-events: write
       statuses: read
       vulnerability-alerts: read
-    uses: omec-project/.github/.github/workflows/scorecard-analysis.yml@b019bc531fb4ba8fae85545301000b5967f2acd5 # v0.1.6
+    uses: omec-project/.github/.github/workflows/scorecard-analysis.yml@a238bc652e6e74c3a71da1758e2a46c65cb8a6e6 # v0.1.7
     with:
       branch_name: ${{ github.ref }}
   e2e-tests:
@@ -120,6 +120,6 @@ jobs:
       checks: write
       id-token: write
       attestations: write
-    uses: omec-project/.github/.github/workflows/e2e-test.yml@b019bc531fb4ba8fae85545301000b5967f2acd5 # v0.1.6
+    uses: omec-project/.github/.github/workflows/e2e-test.yml@a238bc652e6e74c3a71da1758e2a46c65cb8a6e6 # v0.1.7
     with:
       branch_name: ${{ github.ref }}
