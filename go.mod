@@ -9,7 +9,7 @@ require (
 	github.com/omec-project/nas/v2 v2.2.8
 	github.com/omec-project/ngap/v2 v2.1.11
 	github.com/omec-project/openapi/v2 v2.8.0
-	github.com/omec-project/util v1.10.3
+	github.com/omec-project/util v1.10.4
 	github.com/urfave/cli/v3 v3.14.0
 	go.uber.org/zap v1.28.0
 	go.yaml.in/yaml/v4 v4.0.0
