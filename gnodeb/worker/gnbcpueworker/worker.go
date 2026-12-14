@@ -124,9 +124,10 @@ func sendToSimUe(gnbue *gnbctx.GnbCpUe, msg common.InterfaceMessage) {
 
 func SendToUe(gnbue *gnbctx.GnbCpUe, event common.EventType, nasPdus common.NasPduList, id uint64) {
 	gnbue.Log.Debugln("sending event", event, "to SimUe. Id:", id)
-	uemsg := common.UuMessage{}
-	uemsg.Id = id
-	uemsg.Event = event
-	uemsg.NasPdus = nasPdus
+	uemsg := common.UuMessage{
+		Id:      id,
+		Event:   event,
+		NasPdus: nasPdus,
+	}
 	sendToSimUe(gnbue, &uemsg)
 }

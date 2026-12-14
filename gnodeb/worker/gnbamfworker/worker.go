@@ -72,10 +72,11 @@ func HandleMessage(gnb *gnbctx.GNodeB, amf *gnbctx.GnbAmf, pkt []byte, id uint64
 }
 
 func SendToGnbUe(gnbue *gnbctx.GnbCpUe, event common.EventType, ngapPdu *ngapType.NGAPPDU, id uint64) {
-	amfmsg := common.N2Message{}
-	amfmsg.Event = event
-	amfmsg.NgapPdu = ngapPdu
-	amfmsg.Id = id
+	amfmsg := common.N2Message{
+		Event:   event,
+		NgapPdu: ngapPdu,
+		Id:      id,
+	}
 	// This runs on the receive loop that serves every UE. A context that has terminated reads its
 	// queue no more, so a full queue must not hold up the others: delivery gives way to Done.
 	//

@@ -7,13 +7,6 @@ repos:
       - id: gitleaks
   - repo: local
     hooks:
-      - id: gci
-        name: gci
-        entry: gci write
-        language: golang
-        types: [go]
-        additional_dependencies:
-          - github.com/daixiang0/gci@v0.14.0
       - id: staticcheck
         name: staticcheck
         entry: staticcheck ./...

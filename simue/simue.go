@@ -38,11 +38,9 @@ func Init(simUe *simuectx.SimUe) error {
 		return err
 	}
 
-	simUe.WaitGrp.Add(1)
-	go func() {
-		defer simUe.WaitGrp.Done()
+	simUe.WaitGrp.Go(func() {
 		realue.Init(simUe.RealUe)
-	}()
+	})
 
 	go HandleEvents(simUe)
 	simUe.Log.Infoln("SIM UE Init complete")
@@ -50,10 +48,11 @@ func Init(simUe *simuectx.SimUe) error {
 }
 
 func ConnectToGnb(simUe *simuectx.SimUe) error {
-	uemsg := common.UuMessage{}
-	uemsg.Event = common.CONNECTION_REQUEST_EVENT
-	uemsg.CommChan = simUe.ReadChan
-	uemsg.Supi = simUe.Supi
+	uemsg := common.UuMessage{
+		Event:    common.CONNECTION_REQUEST_EVENT,
+		CommChan: simUe.ReadChan,
+		Supi:     simUe.Supi,
+	}
 
 	var err error
 	var gnbCtx *gnbctx.GnbCpUe

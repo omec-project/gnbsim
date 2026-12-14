@@ -181,7 +181,7 @@ func modifySession(gnbue *gnbctx.GnbCpUe, item *ngapType.PDUSessionResourceModif
 	if err != nil {
 		gnbue.Log.Errorln("no user plane context for PDU session", pduSessID,
 			"so the modification cannot be admitted:", err)
-		return nil, causePtr(unknownPduSessionID())
+		return nil, new(unknownPduSessionID())
 	}
 
 	if gnbue.Gnb.ModifyRejectAll {
@@ -190,14 +190,14 @@ func modifySession(gnbue *gnbctx.GnbCpUe, item *ngapType.PDUSessionResourceModif
 		// the modification as a whole.
 		gnbue.Log.Infoln("refusing the whole modification for PDU session", pduSessID,
 			"as configured")
-		return nil, causePtr(radioResourcesNotAvailable())
+		return nil, new(radioResourcesNotAvailable())
 	}
 
 	transfer := ngapType.PDUSessionResourceModifyRequestTransfer{}
 	if err = aper.UnmarshalWithParams(item.PDUSessionResourceModifyRequestTransfer,
 		&transfer, "valueExt"); err != nil {
 		gnbue.Log.Errorln("failed to decode the modify request transfer:", err)
-		return nil, causePtr(radioResourcesNotAvailable())
+		return nil, new(radioResourcesNotAvailable())
 	}
 
 	// A request that moves the session's uplink tunnel is refused rather than answered. The
@@ -213,7 +213,7 @@ func modifySession(gnbue *gnbctx.GnbCpUe, item *ngapType.PDUSessionResourceModif
 	if modifiesTheUplinkTunnel(&transfer) {
 		gnbue.Log.Errorln("refusing the modification for PDU session", pduSessID,
 			"because it moves the uplink tunnel, which this gNB does not do")
-		return nil, causePtr(unspecifiedRadioNetworkFailure())
+		return nil, new(unspecifiedRadioNetworkFailure())
 	}
 
 	plan := decideQosFlows(gnbue, pduSessID, &transfer)
@@ -235,7 +235,7 @@ func modifySession(gnbue *gnbctx.GnbCpUe, item *ngapType.PDUSessionResourceModif
 	encoded, err := ngapTestpacket.BuildPDUSessionResourceModifyResponseTransfer(plan.outcomes)
 	if err != nil {
 		gnbue.Log.Errorln("failed to encode the modify response transfer:", err)
-		return nil, causePtr(radioResourcesNotAvailable())
+		return nil, new(radioResourcesNotAvailable())
 	}
 
 	plan.apply(upCtx)
@@ -305,11 +305,6 @@ func duplicatePduSessionIds(items []ngapType.PDUSessionResourceModifyItemModReq)
 		seen[id] = true
 	}
 	return duplicated
-}
-
-// causePtr distinguishes "this session failed, with this cause" from "it did not".
-func causePtr(cause ngapType.Cause) *ngapType.Cause {
-	return &cause
 }
 
 // radioResourcesNotAvailable is the cause a gNB gives when it will not admit what was asked of it.

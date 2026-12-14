@@ -133,7 +133,7 @@ func TestDerivateAlgKeyDoesNotAccumulateUnactivatedContexts(t *testing.T) {
 	ue := newKeyedUe()
 	ue.DerivateAlgKey()
 	ue.ActivatePendingNasContext(security.Count{}, models.NgKsi{})
-	for i := 0; i < 50; i++ {
+	for i := range 50 {
 		ue.Kamf[1] = byte(i)
 		ue.DerivateAlgKey()
 	}
@@ -222,7 +222,7 @@ func TestRetainedNasContextsAreBoundedAndRetiredKeysStayRetired(t *testing.T) {
 // Only a bounded number of fingerprints of retired contexts is kept.
 func TestRetiredNasKeysAreBounded(t *testing.T) {
 	ue := newKeyedUe()
-	for i := 0; i < maxRetiredNasKeys+maxRetainedNasContexts+50; i++ {
+	for i := range maxRetiredNasKeys + maxRetainedNasContexts + 50 {
 		ue.Kamf[2], ue.Kamf[3] = byte(i), byte(i>>8)
 		ue.DerivateAlgKey()
 		ue.ActivatePendingNasContext(security.Count{}, models.NgKsi{})

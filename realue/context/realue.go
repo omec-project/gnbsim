@@ -147,7 +147,7 @@ func (ue *RealUe) DeriveRESstarAndSetKey(
 	// Todo : check what to do with the separation bit of the AMF field
 	rcvAMF := autn[6:8]
 
-	for i := 0; i < 6; i++ {
+	for i := range 6 {
 		rcvSQN[i] = ak[i] ^ autn[i]
 	}
 
@@ -187,7 +187,7 @@ func (ue *RealUe) DerivateKamf(key []byte, snName string, SQN, AK []byte) {
 	FC := ueauth.FC_FOR_KAUSF_DERIVATION
 	P0 := []byte(snName)
 	SQNxorAK := make([]byte, 6)
-	for i := 0; i < len(SQN); i++ {
+	for i := range SQN {
 		SQNxorAK[i] = SQN[i] ^ AK[i]
 	}
 	P1 := SQNxorAK
