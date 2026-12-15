@@ -283,8 +283,7 @@ func SendAddNewCallsEventProfile(name string, number int32) error {
 	}
 	msg := &common.ProfileMessage{}
 	msg.Event = common.PROFILE_ADDCALLS_EVENT
-	var i int32
-	for i = 0; i < number; i++ {
+	for range number {
 		profile.Log.Debugln("profile", profile.Name, ", writing on trig channel - start")
 		profile.ReadChan <- msg
 		profile.Log.Debugln("profile", profile.Name, ", writing on trig channel - end")

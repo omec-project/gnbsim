@@ -181,10 +181,10 @@ func HandleInitialContextSetupRequest(gnbue *gnbctx.GnbCpUe,
 			carried = append(carried, nasPdu.Value)
 		}
 		pendingMsg := &common.UuMessage{
-			DefaultMessage: common.DefaultMessage{Event: common.BEARER_SETUP_PENDING_EVENT},
-			NasPdus:        carried,
-			Id:             msg.Id,
-			CtxGeneration:  gnbue.Generation,
+			Event:         common.BEARER_SETUP_PENDING_EVENT,
+			NasPdus:       carried,
+			Id:            msg.Id,
+			CtxGeneration: gnbue.Generation,
 		}
 		gnbue.Log.Debugln("sending event", pendingMsg.Event, "to SimUe. Id:", msg.Id)
 		sendToSimUe(gnbue, pendingMsg)
@@ -388,7 +388,7 @@ func HandleDataBearerSetupResponse(gnbue *gnbctx.GnbCpUe,
 		return
 	}
 	result := &common.UuMessage{
-		DefaultMessage:  common.DefaultMessage{Event: common.DATA_BEARER_SETUP_RESULT_EVENT, Error: err},
+		Event: common.DATA_BEARER_SETUP_RESULT_EVENT, Error: err,
 		Id:              msg.Id,
 		TriggeringEvent: msg.TriggeringEvent,
 		CtxGeneration:   gnbue.Generation,
@@ -612,7 +612,7 @@ func ProcessPduSessResourceSetupList(gnbue *gnbctx.GnbCpUe,
 	 */
 	time.Sleep(500 * time.Millisecond)
 	uemsg := common.UuMessage{
-		DefaultMessage:  common.DefaultMessage{Event: common.DATA_BEARER_SETUP_REQUEST_EVENT},
+		Event:           common.DATA_BEARER_SETUP_REQUEST_EVENT,
 		DBParams:        dbParamSet,
 		TriggeringEvent: event,
 	}
@@ -815,7 +815,7 @@ func HandleHandoverNotify(gnbue *gnbctx.GnbCpUe, intfcMsg common.InterfaceMessag
 	// TODO: replace sleep with proper synchronization once the ICS race (line 651) is resolved.
 	time.Sleep(500 * time.Millisecond)
 	uemsg := common.UuMessage{
-		DefaultMessage:  common.DefaultMessage{Event: common.DATA_BEARER_SETUP_REQUEST_EVENT},
+		Event:           common.DATA_BEARER_SETUP_REQUEST_EVENT,
 		DBParams:        dbParamSet,
 		TriggeringEvent: common.HO_NOTIFY_EVENT,
 	}

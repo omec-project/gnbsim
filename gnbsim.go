@@ -106,14 +106,12 @@ func action(ctx context.Context, c *cli.Command) error {
 
 	var appWaitGrp sync.WaitGroup
 	if config.Configuration.Server.Enable {
-		appWaitGrp.Add(1)
-		go func() {
-			defer appWaitGrp.Done()
+		appWaitGrp.Go(func() {
 			err := httpserver.StartHttpServer()
 			if err != nil {
 				logger.AppLog.Infoln("StartHttpServer returned:", err)
 			}
-		}()
+		})
 
 		signalChannel := make(chan os.Signal, 1)
 		signal.Notify(signalChannel, os.Interrupt, syscall.SIGTERM)

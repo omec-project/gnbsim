@@ -568,7 +568,7 @@ func TestNASDecodeNullIntegrityHasNoReplayProtection(t *testing.T) {
 		0x7e, nas.SecurityHeaderTypeIntegrityProtected, 0, 0, 0, 0, 0x01, 0x7e, 0x00,
 		nas.MsgTypeDeregistrationAcceptUEOriginatingDeregistration,
 	}
-	for i := 0; i < 2; i++ {
+	for i := range 2 {
 		if _, err := NASDecode(ue, nas.GetSecurityHeaderType(pdu), pdu); err != nil {
 			t.Fatalf("attempt %d: unexpected error: %v", i+1, err)
 		}

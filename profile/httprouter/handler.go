@@ -175,8 +175,7 @@ func HTTPExecuteProfile(c *gin.Context) {
 	requestBody, err := c.GetRawData()
 	if err != nil {
 		logger.HttpLog.Errorf("get Request Body error: %+v", err)
-		var tooLarge *http.MaxBytesError
-		if errors.As(err, &tooLarge) {
+		if _, ok := errors.AsType[*http.MaxBytesError](err); ok {
 			c.JSON(http.StatusRequestEntityTooLarge,
 				utils.ProblemDetailsMalformedRequestSyntax(fmt.Sprintf("request body exceeds %d bytes", maxRequestBodyBytes)))
 			return
