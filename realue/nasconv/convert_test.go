@@ -25,7 +25,7 @@ func TestSpareHalfOctetAndNgksiToModels(t *testing.T) {
 	ngKsi.SetTSC(nasMessage.TypeOfSecurityContextFlagMapped)
 	ngKsi.SetNasKeySetIdentifiler(3)
 	got := SpareHalfOctetAndNgksiToModels(ngKsi)
-	if got.Tsc != models.SCTYPE_MAPPED || got.Ksi != 3 {
+	if got.GetTsc() != models.SCTYPE_MAPPED || got.GetKsi() != 3 {
 		t.Fatalf("SpareHalfOctetAndNgksiToModels() = %#v", got)
 	}
 }

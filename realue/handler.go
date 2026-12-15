@@ -186,7 +186,7 @@ func HandleDeregRequestEvent(ue *realuectx.RealUe,
 	}
 
 	nasPdu := nasTestpacket.GetDeregistrationRequest(nasMessage.AccessType3GPP,
-		SWITCH_OFF, uint8(ue.NgKsi.Ksi), mobileIdentity5GS)
+		SWITCH_OFF, uint8(ue.NgKsi.GetKsi()), mobileIdentity5GS)
 	nasPdu, err = realue_nas.EncodeNasPduWithSecurity(ue, nasPdu,
 		nas.SecurityHeaderTypeIntegrityProtectedAndCiphered, true)
 	if err != nil {

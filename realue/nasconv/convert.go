@@ -29,7 +29,7 @@ func GutiToString(buf []byte) (models.Guami, string) {
 		PlmnId: models.PlmnIdNid{Mcc: plmnID[:3], Mnc: plmnID[3:]},
 		AmfId:  hex.EncodeToString(buf[4:7]),
 	}
-	return guami, plmnID + guami.AmfId + hex.EncodeToString(buf[7:])
+	return guami, plmnID + guami.GetAmfId() + hex.EncodeToString(buf[7:])
 }
 
 func GutiToNas(guti string) nasType.GUTI5G {
@@ -77,9 +77,9 @@ func SpareHalfOctetAndNgksiToModels(ngKsi nasType.SpareHalfOctetAndNgksi) models
 	result := models.NgKsi{Ksi: int32(ngKsi.GetNasKeySetIdentifiler())}
 	switch ngKsi.GetTSC() {
 	case nasMessage.TypeOfSecurityContextFlagNative:
-		result.Tsc = models.SCTYPE_NATIVE
+		result.SetTsc(models.SCTYPE_NATIVE)
 	case nasMessage.TypeOfSecurityContextFlagMapped:
-		result.Tsc = models.SCTYPE_MAPPED
+		result.SetTsc(models.SCTYPE_MAPPED)
 	}
 	return result
 }

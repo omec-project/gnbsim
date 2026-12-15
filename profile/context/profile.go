@@ -437,7 +437,7 @@ func (profile *Profile) Init() error {
 		if profile.SNssai == nil {
 			return fmt.Errorf("sNssai is required for profile type '%s'", profile.ProfileType)
 		}
-		if profile.SNssai.Sst == 0 {
+		if profile.SNssai.GetSst() == 0 {
 			return fmt.Errorf("sNssai.sst is required for profile type '%s'", profile.ProfileType)
 		}
 	}

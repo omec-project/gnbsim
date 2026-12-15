@@ -18,15 +18,17 @@ func TestInitConfigFactoryLoadsGlobalRanID(t *testing.T) {
 		t.Fatal("expected gnb1 to be present in configuration")
 	}
 
-	if gnb.RanId.GetPlmnId().Mcc != "208" || gnb.RanId.GetPlmnId().Mnc != "93" {
-		t.Fatalf("unexpected PLMN in globalRanId: %+v", gnb.RanId.GetPlmnId())
+	plmn := gnb.RanId.GetPlmnId()
+	if plmn.GetMcc() != "208" || plmn.GetMnc() != "93" {
+		t.Fatalf("unexpected PLMN in globalRanId: %+v", plmn)
 	}
 
-	if gnb.RanId.GNbId == nil {
+	if !gnb.RanId.HasGNbId() {
 		t.Fatal("expected globalRanId.gNbId to be populated")
 	}
 
-	if gnb.RanId.GetGNbId().BitLength != 24 || gnb.RanId.GetGNbId().GNBValue != "001001" {
-		t.Fatalf("unexpected gNbId in globalRanId: %+v", gnb.RanId.GetGNbId())
+	gnbID := gnb.RanId.GetGNbId()
+	if gnbID.GetBitLength() != 24 || gnbID.GetGNBValue() != "001001" {
+		t.Fatalf("unexpected gNbId in globalRanId: %+v", gnbID)
 	}
 }
