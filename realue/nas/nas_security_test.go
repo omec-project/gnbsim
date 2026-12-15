@@ -930,7 +930,7 @@ func TestNASDecodeSecurityModeCommandSetsNgKsi(t *testing.T) {
 	if _, err := NASDecode(ue, nas.GetSecurityHeaderType(smc), smc); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if ue.NgKsi.Ksi != 3 {
+	if ue.NgKsi.GetKsi() != 3 {
 		t.Errorf("NgKsi = %+v, want ksi 3 from the SECURITY MODE COMMAND", ue.NgKsi)
 	}
 }

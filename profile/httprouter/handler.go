@@ -56,10 +56,10 @@ func validateRestProfile(prof *profCtx.Profile) error {
 	if prof.Plmn == nil {
 		return errors.New("plmnId is required")
 	}
-	if !isDigits(prof.Plmn.Mcc, 3, 3) {
+	if !isDigits(prof.Plmn.GetMcc(), 3, 3) {
 		return errors.New("plmnId.mcc must be 3 digits")
 	}
-	if !isDigits(prof.Plmn.Mnc, 2, 3) {
+	if !isDigits(prof.Plmn.GetMnc(), 2, 3) {
 		return errors.New("plmnId.mnc must be 2 or 3 digits")
 	}
 	for name, v := range map[string]string{"key": prof.Key, "opc": prof.Opc} {

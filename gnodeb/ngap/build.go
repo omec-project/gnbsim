@@ -156,26 +156,26 @@ func GetUEContextReleaseComplete(gnbue *gnbctx.GnbCpUe) ([]byte, error) {
 func updateUserLocationInformation(gnb *gnbctx.GNodeB, uli *ngapType.UserLocationInformation) error {
 	nr := uli.UserLocationInformationNR
 
-	nr.NRCGI.PLMNIdentity = ngapconv.PlmnIdToNgap(gnb.RanId.PlmnId)
+	nr.NRCGI.PLMNIdentity = ngapconv.PlmnIdToNgap(gnb.RanId.GetPlmnId())
 	nr.TAI.PLMNIdentity = nr.NRCGI.PLMNIdentity
 
 	gnbId := gnb.RanId.GetGNbId()
-	if gnbId.GNBValue == "" || gnbId.BitLength == 0 {
+	if gnbId.GetGNBValue() == "" || gnbId.GetBitLength() == 0 {
 		return errors.New("missing GNB ID")
 	}
-	if gnbId.BitLength > 36 {
-		return fmt.Errorf("invalid GNB ID bit length: %d", gnbId.BitLength)
+	if gnbId.GetBitLength() > 36 {
+		return fmt.Errorf("invalid GNB ID bit length: %d", gnbId.GetBitLength())
 	}
 
-	gnbID, e := strconv.ParseUint(gnbId.GNBValue, 16, 64)
+	gnbID, e := strconv.ParseUint(gnbId.GetGNBValue(), 16, 64)
 	if e != nil {
 		return fmt.Errorf("invalid GNB ID: %w", e)
 	}
-	if gnbID >= (uint64(1) << uint64(gnbId.BitLength)) {
-		return fmt.Errorf("GNB ID 0x%s exceeds bit length %d", gnbId.GNBValue, gnbId.BitLength)
+	if gnbID >= (uint64(1) << uint64(gnbId.GetBitLength())) {
+		return fmt.Errorf("GNB ID 0x%s exceeds bit length %d", gnbId.GetGNBValue(), gnbId.GetBitLength())
 	}
 	// NRCI contains gnbID and cellID, here we assume cellID is zero
-	nrci := gnbID << uint64(36-gnbId.BitLength)
+	nrci := gnbID << uint64(36-gnbId.GetBitLength())
 	nrciBuf := [8]byte{}
 	binary.BigEndian.PutUint64(nrciBuf[:], nrci)
 	nr.NRCGI.NRCellIdentity.Value.Bytes = nrciBuf[3:]
@@ -239,24 +239,24 @@ func GetHandoverNotify(gnbue *gnbctx.GnbCpUe) ([]byte, error) {
 	gnb := gnbue.Gnb
 
 	gnbId := gnb.RanId.GetGNbId()
-	if gnbId.GNBValue == "" || gnbId.BitLength == 0 {
+	if gnbId.GetGNBValue() == "" || gnbId.GetBitLength() == 0 {
 		return nil, errors.New("missing GNB ID for HandoverNotify")
 	}
-	if gnbId.BitLength > 36 {
-		return nil, fmt.Errorf("invalid GNB ID bit length: %d", gnbId.BitLength)
+	if gnbId.GetBitLength() > 36 {
+		return nil, fmt.Errorf("invalid GNB ID bit length: %d", gnbId.GetBitLength())
 	}
-	gnbIDVal, e := strconv.ParseUint(gnbId.GNBValue, 16, 64)
+	gnbIDVal, e := strconv.ParseUint(gnbId.GetGNBValue(), 16, 64)
 	if e != nil {
 		return nil, fmt.Errorf("invalid GNB ID: %w", e)
 	}
-	if gnbIDVal >= (uint64(1) << uint64(gnbId.BitLength)) {
-		return nil, fmt.Errorf("GNB ID 0x%s exceeds bit length %d", gnbId.GNBValue, gnbId.BitLength)
+	if gnbIDVal >= (uint64(1) << uint64(gnbId.GetBitLength())) {
+		return nil, fmt.Errorf("GNB ID 0x%s exceeds bit length %d", gnbId.GetGNBValue(), gnbId.GetBitLength())
 	}
-	nrci := gnbIDVal << uint64(36-gnbId.BitLength)
+	nrci := gnbIDVal << uint64(36-gnbId.GetBitLength())
 	nrciBuf := [8]byte{}
 	binary.BigEndian.PutUint64(nrciBuf[:], nrci)
 
-	plmnId := ngapconv.PlmnIdToNgap(gnb.RanId.PlmnId)
+	plmnId := ngapconv.PlmnIdToNgap(gnb.RanId.GetPlmnId())
 
 	nrCellIdentity := aper.BitString{
 		Bytes:     nrciBuf[3:],

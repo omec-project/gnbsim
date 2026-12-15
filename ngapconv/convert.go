@@ -66,7 +66,7 @@ func PlmnIdToModels(ngapPlmnID ngapType.PLMNIdentity) (models.PlmnId, error) {
 		if hexString[5] < '0' || hexString[5] > '9' || hexString[4] < '0' || hexString[4] > '9' {
 			return models.PlmnId{}, fmt.Errorf("invalid two-digit MNC in PLMNIdentity %q", hexString)
 		}
-		plmn.Mnc = string([]byte{hexString[5], hexString[4]})
+		plmn.SetMnc(string([]byte{hexString[5], hexString[4]}))
 	} else {
 		mnc := []byte{hexString[2], hexString[5], hexString[4]}
 		for _, digit := range mnc {
@@ -74,18 +74,18 @@ func PlmnIdToModels(ngapPlmnID ngapType.PLMNIdentity) (models.PlmnId, error) {
 				return models.PlmnId{}, fmt.Errorf("invalid three-digit MNC in PLMNIdentity %q", hexString)
 			}
 		}
-		plmn.Mnc = string(mnc)
+		plmn.SetMnc(string(mnc))
 	}
 	return plmn, nil
 }
 
 // PlmnIdToNgap converts an OpenAPI PLMN model to an NGAP identity.
 func PlmnIdToNgap(plmn models.PlmnId) ngapType.PLMNIdentity {
-	if len(plmn.Mcc) != 3 || (len(plmn.Mnc) != 2 && len(plmn.Mnc) != 3) {
-		logger.NgapLog.Warnf("invalid PLMN lengths: MCC %q, MNC %q", plmn.Mcc, plmn.Mnc)
+	if len(plmn.GetMcc()) != 3 || (len(plmn.GetMnc()) != 2 && len(plmn.GetMnc()) != 3) {
+		logger.NgapLog.Warnf("invalid PLMN lengths: MCC %q, MNC %q", plmn.GetMcc(), plmn.GetMnc())
 		return ngapType.PLMNIdentity{}
 	}
-	mcc, mnc := []byte(plmn.Mcc), []byte(plmn.Mnc)
+	mcc, mnc := []byte(plmn.GetMcc()), []byte(plmn.GetMnc())
 	var hexString string
 	if len(mnc) == 2 {
 		hexString = string([]byte{mcc[1], mcc[0], 'f', mcc[2], mnc[1], mnc[0]})
@@ -110,7 +110,7 @@ func SNssaiToModels(ngapSNssai ngapType.SNSSAI) (models.Snssai, error) {
 		if len(ngapSNssai.SD.Value) != 3 {
 			return models.Snssai{}, fmt.Errorf("invalid S-NSSAI SD length %d", len(ngapSNssai.SD.Value))
 		}
-		snssai.Sd = new(hex.EncodeToString(ngapSNssai.SD.Value))
+		snssai.SetSd(hex.EncodeToString(ngapSNssai.SD.Value))
 	}
 	return snssai, nil
 }
@@ -141,20 +141,20 @@ func AmfIdToModels(regionID, setID, pointerID aper.BitString) string {
 // RanIDToNgap converts gNBSim's RAN node identifier to NGAP.
 func RanIDToNgap(ranID models.GlobalRanNodeId) ngapType.GlobalRANNodeID {
 	var result ngapType.GlobalRANNodeID
-	if ranID.GNbId != nil && ranID.GNbId.BitLength != 0 {
-		bits := hexToBitString(ranID.GNbId.GNBValue, int(ranID.GNbId.BitLength))
-		if !validBitString(bits, int(ranID.GNbId.BitLength)) {
-			logger.NgapLog.Warnf("RanIDToNgap: invalid GNBID payload %q with bit length %d", ranID.GNbId.GNBValue, ranID.GNbId.BitLength)
+	if gnbID, ok := ranID.GetGNbIdOk(); ok && gnbID.GetBitLength() != 0 {
+		bits := hexToBitString(gnbID.GetGNBValue(), int(gnbID.GetBitLength()))
+		if !validBitString(bits, int(gnbID.GetBitLength())) {
+			logger.NgapLog.Warnf("RanIDToNgap: invalid GNBID payload %q with bit length %d", gnbID.GetGNBValue(), gnbID.GetBitLength())
 			return result
 		}
 		result.Present = ngapType.GlobalRANNodeIDPresentGlobalGNBID
-		result.GlobalGNBID = &ngapType.GlobalGNBID{PLMNIdentity: PlmnIdToNgap(ranID.PlmnId)}
+		result.GlobalGNBID = &ngapType.GlobalGNBID{PLMNIdentity: PlmnIdToNgap(ranID.GetPlmnId())}
 		result.GlobalGNBID.GNBID.Present = ngapType.GNBIDPresentGNBID
 		result.GlobalGNBID.GNBID.GNBID = &bits
 		return result
 	}
 	if value := ranID.GetNgeNbId(); value != "" {
-		global := &ngapType.GlobalNgENBID{PLMNIdentity: PlmnIdToNgap(ranID.PlmnId)}
+		global := &ngapType.GlobalNgENBID{PLMNIdentity: PlmnIdToNgap(ranID.GetPlmnId())}
 		var bits aper.BitString
 		switch {
 		case strings.HasPrefix(value, "MacroNGeNB-"):
@@ -188,7 +188,7 @@ func RanIDToNgap(ranID models.GlobalRanNodeId) ngapType.GlobalRANNodeID {
 		bits := hexToBitString(value, len(value)*4)
 		if validBitString(bits, len(value)*4) {
 			result.Present = ngapType.GlobalRANNodeIDPresentGlobalN3IWFID
-			result.GlobalN3IWFID = &ngapType.GlobalN3IWFID{PLMNIdentity: PlmnIdToNgap(ranID.PlmnId)}
+			result.GlobalN3IWFID = &ngapType.GlobalN3IWFID{PLMNIdentity: PlmnIdToNgap(ranID.GetPlmnId())}
 			result.GlobalN3IWFID.N3IWFID.Present = ngapType.N3IWFIDPresentN3IWFID
 			result.GlobalN3IWFID.N3IWFID.N3IWFID = &bits
 			return result
@@ -196,7 +196,7 @@ func RanIDToNgap(ranID models.GlobalRanNodeId) ngapType.GlobalRANNodeID {
 		logger.NgapLog.Warnf("RanIDToNgap: invalid N3IWFID payload %q", value)
 		return result
 	}
-	logger.NgapLog.Warnf("RanIDToNgap: no supported RAN node identifier found for PLMN %+v", ranID.PlmnId)
+	logger.NgapLog.Warnf("RanIDToNgap: no supported RAN node identifier found for PLMN %+v", ranID.GetPlmnId())
 	return result
 }
 

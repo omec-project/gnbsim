@@ -28,7 +28,7 @@ func GetServiceRequest(ue *realuectx.RealUe) ([]byte, error) {
 	serviceRequest.SetAMFSetID(guti.GetAMFSetID())
 	serviceRequest.SetAMFPointer(guti.GetAMFPointer())
 	serviceRequest.SetTMSI5G(guti.GetTMSI5G())
-	serviceRequest.SetNasKeySetIdentifiler(uint8(ue.NgKsi.Ksi))
+	serviceRequest.SetNasKeySetIdentifiler(uint8(ue.NgKsi.GetKsi()))
 
 	data := new(bytes.Buffer)
 	err := nasMsg.GmmMessageEncode(data)
