@@ -109,7 +109,3 @@ Before contributing, please follow these guidelines:
 2. Please refer to the official [SD-Core documentation](https://docs.sd-core.aetherproject.org/developer/gnbsim.html#gnb-simulator) for more details.
 3. #sdcore-dev channel in [ONF Community Slack](https://aether5g-project.slack.com/)
 4. Raise Github issues
-
-# License
-
-The project is licensed under the [Apache License, version 2.0](./LICENSES/Apache-2.0.txt).
