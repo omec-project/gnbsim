@@ -52,8 +52,8 @@ github.com/omec-project/nas/v2 v2.2.8 h1:OI2SfKz1D7zQLGxxoiXDucv0taQwty5Mftgf9Rr
 github.com/omec-project/nas/v2 v2.2.8/go.mod h1:JEMxhZGwgjOjJSzz0/f2d6EkIDcHjsEiXvQ1T1Z9Z9E=
 github.com/omec-project/ngap/v2 v2.1.11 h1:F07k4UHSNDDLl3p0OjxcKvo+1sPByCpETBwoPVMuuAg=
 github.com/omec-project/ngap/v2 v2.1.11/go.mod h1:PKvE3nW/LtqIUtZKVZT1NhUUs7ncQ7sB2BniHKcordA=
-github.com/omec-project/openapi/v2 v2.8.0 h1:01IhNWXibkwsRwI9vvpdjzRr/pooCfHFcQqDx2clRDM=
-github.com/omec-project/openapi/v2 v2.8.0/go.mod h1:rxga/kSw3sIbG+m7jhdYwPJ/Pz00GnxkXBasGuopfLs=
+github.com/omec-project/openapi/v2 v2.8.1 h1:WKqFUUHhBOA0vxaQBCj9CV0wJPOaa1McsGwXW9nW47k=
+github.com/omec-project/openapi/v2 v2.8.1/go.mod h1:rxga/kSw3sIbG+m7jhdYwPJ/Pz00GnxkXBasGuopfLs=
 github.com/omec-project/util v1.10.6 h1:N6yjRUP8gzsnT9DeNTzgE5rDXMN05AU876eotCuOsUU=
 github.com/omec-project/util v1.10.6/go.mod h1:ZTUct1QdOFEjruA5ICYoshxEIQsxGHeGg+CVugfai9g=
 github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
